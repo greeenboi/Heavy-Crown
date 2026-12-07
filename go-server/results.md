@@ -88,3 +88,48 @@ time="2026-11-11T12:06:26Z" level=error msg="thresholds on metrics 'http_req_con
 ```
 
 ---
+
+## V0.1.1
+
+### Load Test
+
+```sh
+==============================================================================
+ LOAD TEST SUMMARY  [stress]  target=http://192.168.0.10:9090
+==============================================================================
+Duration            : 120.1s
+Peak VUs            : 750
+Total requests      : 12934  (107.7 req/s)
+Iterations          : 6467
+Failed requests     : 25.15%
+Data sent/received  : 1.78 MB / 1.70 MB
+
+Latency (http_req_duration)
+  avg  1625.2ms  min     0.7ms  med     7.9ms
+  p90  5052.0ms  p95  5737.5ms  p99  8914.2ms  max 10165.1ms
+
+  http_req_connecting    avg     2.3ms  p95     1.8ms  max  1312.6ms
+  http_req_waiting       avg  1625.1ms  p95  5737.4ms  max 10165.0ms
+  http_req_blocked       avg     2.3ms  p95     1.8ms  max  1312.6ms
+
+Per-endpoint breakdown
+  endpoint          avg       p95       p99       max       err
+  POST /items/          0.0ms     0.0ms     0.0ms     0.0ms   0.00%
+  GET /items/           0.0ms     0.0ms     0.0ms     0.0ms   0.00%
+  GET /items/{id}       0.0ms     0.0ms     0.0ms     0.0ms   0.00%
+
+Checks
+  FAIL POST /items status is 201            0/6467 passed
+  OK   GET /items/ status is 200            6467/6467 passed
+
+Thresholds
+  PASS  http_req_connecting: p(95)<50
+  FAIL  http_req_failed: rate<0.01
+  FAIL  http_req_duration: p(95)<250
+  FAIL  http_req_duration: p(99)<500
+  FAIL  item_creation_failures: rate<0.05
+
+running (2m00.1s), 000/750 VUs, 6467 complete and 0 interrupted iterations
+api_load_test ✓ [ 100% ] 000/750 VUs  1m55s
+time="2026-11-24T13:53:55Z" level=error msg="thresholds on metrics 'http_req_duration, http_req_failed, item_creation_failures' have been crossed"
+```
